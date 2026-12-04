@@ -737,5 +737,172 @@ dove $r_\pm$ sono i parametri che corrispondono all'orizzonte esterno ed interno
     r^{7 - p} = \rho^{7 - p} - r_+^{7 - p},\quad r_+ = L.
 \end{equation}
 
+\section{Teorie di super-Yang-Mills}
+Per parlare di corrispondenza AdS/CFT serve prima introdurre le teorie di campo conformi (CFT). Si prende fin da subito in considerazione un esempio di queste teorie, cioè la corrispondenza tra $\NSC = 4$ super-Yang-Mills (SYM) e $AdS_5$, ovvero le teorie di super-Yang-Mills (SYM).
 
+Nelle teorie SYM, è più in generale nelle teorie conformi, la lagrangiana non è necessariamente l'oggetto fondamentale della teoria in quanto le simmetrie quantistiche sono più generali. Nelle SYM la lagrangiana esiste e le simmetrie quantistiche sono tutte contenute in essa. I campi $A_\mu$ si possono scrivere in termini dei generatori dell'algebra $T_A$ come $A_\mu = T_AA^A_\mu$, tali che $\comm{T_A}{T_B} = f_{AB}^CT_C$. Esplicitando gli indici matriciali, si ha
+\begin{equation}
+    (A_\mu)^{ab} = (T_A)^{ab}A_\mu^A.
+\end{equation}
+La field strength è 
+\begin{equation}
+    F_{\mu\nu}^A = \p_\mu A_\nu^A - \p_\nu A_\mu^A + gf^{A}_{BC}A^B_\mu A_\nu^C,
+\end{equation}
+con $g$ costante di accoppiamento. Per le teorie non-abeliane
+\begin{equation}
+    F_{\mu\nu}^A = \p_\mu A_\nu^A - \p_\nu A_\mu^A + g\comm{A_\mu}{A_\nu}.
+\end{equation}
+I campi possono trasformare nella rappresentazione fondamentale, ad esempio $\Psi$ con 
+\begin{equation}
+    D_\mu\Psi = (\p_\mu + gA_\mu)\Psi,
+\end{equation}
+oppure nella rappresentazione aggiunta, ad esempio $\Phi$ con 
+\begin{equation}
+    D_\mu\Phi = \p_\mu\Phi + g\comm{A_\mu}{A_\nu}\Phi.
+\end{equation}
+I gruppo di simmetria sono $G = \group{SU}{N}$. Specificando la normalizzazione dei generatori 
+\begin{equation}
+    \tr{T_AT_B} = -\frac{1}{2}\delta_{AB},
+\end{equation}
+allora l'azione è 
+\begin{equation}
+    S_{\rem{SYM}} = \frac{1}{2}\int d^Dx\,\tr{F_{\mu\nu}F^{\mu\nu}}.
+\end{equation}
+Si può però riscrivere l'azione ridefinendo il campo $A_\mu$ come 
+\begin{equation}
+    \t{A}_\mu^A := gA^A_\mu,
+\end{equation}
+con il quale la field strength diventa 
+\begin{equation}
+    \t{F}_{\mu\nu}^A := \frac{1}{g}F_{\mu\nu}^A,
+\end{equation}
+cosicché l'azione diventa
+\begin{equation}
+    S_{\rem{SYM}} = -\frac{1}{4g^2}\int d^Dx\,\t{F}_{\mu\nu}^A\t{F}^{\mu\nu}_A.
+\end{equation}
+\begin{notz}
+    Nel seguito, con $F_{\mu\nu}$ si intende $\t{F}_{\mu\nu}^A$, a meno che non sia specificato altrimenti.
+\end{notz}
 
+Si promuovono ora i campi $A_\mu^A$ ad operatori e si considerano gli invarianti di gauge, ad esempio 
+\begin{equation}
+    (\tr{F_{\mu\nu}F^{\mu\nu}})^n,
+\end{equation}
+ma non è l'unico invariante che si può costruire tramite la traccia. L'insieme di questi operatori invarianti di gauge è indicato con $\theta$. Dati quindi due stati $\ket{A}$ e $\ket{B}$ in uno spazio di Hilbert $\fan{H}$, le osservabili sono $\mybraket{A}{B} \in \bb{C}$. Ogni stato poi può essere scritto in funzione dello stato di vuoto (minima energia) come 
+\begin{equation}
+    \ket{A} = O_A\ko,
+\end{equation}
+cosicché le osservabili si possano scrivere come 
+\begin{equation}
+    \mybrakett{0}{\theta_1\cdots\theta_n}{0} \equiv \vmedio{\theta_1\cdots\theta_n},
+\end{equation}
+dette \emph{funzioni di correlazione}.
+
+Talvolta, la costante di accoppiamento è $g \ll 1$, permettendo di usare la teoria delle perturbazioni. Tuttavia, non è sempre questo il caso e si può quindi dover lavorare con \emph{teorie fortemente accoppiate}, le quali diventano \emph{debolmente accoppiate} in anti-De Sitter. Questo fatto prende il nome di \emph{strong-weak duality}. In questo caso non vale la teoria delle perturbazioni. 
+
+Per la gravità si erano introdotti campo di materia bosonici e fermionici in modo da ottenere la supergravità; lo stesso si fa per SYM. Per cui, in analogia con il gravitino, si introduce un campo di Dirac il cui accoppiamento a YM deve essere gauge-invariante. Per cui 
+\begin{equation}
+    S_{\rem{YM}} + S_m = \int d^Dx\,\bigg[\frac{1}{2}\tr{F_{\mu\nu}F^{\mu\nu}} - \b{\Psi}(\gamma^\mu D_\mu - m)\Psi\bigg].
+\end{equation}
+\begin{obs}
+    Si possono definire teorie di YM in spazi curvi ma qui ci si focalizza su $\bb{R}^{1,n-1}$ con $\sqrt{g} = 1$. 
+\end{obs}
+
+Adesso, i gradi di libertà di YM devono matchare quelli dei campi introdotti. Per avere supersimmetria è utile che i campo introdotti trasformino con la rappresentazione aggiunta invece che con quella fondamentale. Quindi in $D = 4$, si ha il campo di gauge
+\begin{equation}
+    A_\mu^A \mapsto DOF(2) \times \#(generatori)
+\end{equation}
+e il campo di Majorana
+\begin{equation}
+    \lambda^A \mapsto DOF(2) \times \#(generatori).
+\end{equation}
+L'azione allora diventa
+\begin{equation}
+    S = \int d^4x\,\bigg(-\frac{1}{4}F_{\mu\nu}^AF^{\mu\nu A} - \frac{1}{2}\b{\lambda}\gamma^\mu D_\mu \lambda\bigg),
+\end{equation}
+con $D_\mu\lambda = \p_\mu\lambda + g_\lambda\comm{A_\mu}{\lambda}$, dove compare una diversa costante di accoppiamento. 
+\begin{obs}
+    Non c'è termine di massa perché non c'è modo di scriverne uno gauge invariante. 
+\end{obs}
+Adesso si deve trovare una trasformazione $A_\mu^A \leftrightarrow \lambda^A$, ossia supersimmetrica. Se questo deve valere sempre, allora necessariamente si deve avere che 
+\begin{equation}
+    g = g_\lambda.
+\end{equation}
+
+Si ricordi che il multipletto chirale era $(Z,\chi,F)$. Quanto detto per quest'ultimo accade qui, infatti è utile introdurre un campo ausiliario scalare $D$, in modo da trasformare nella rappresentazione aggiunta, per cui $D \equiv D^AT^A$. Quindi, $(A_\mu,\lambda,D)$ è detto \emph{multipletto vettoriale}. Il ruolo di $D$ è influire sulla trasformazione supersimmetrica. Queste sono 
+\begin{equation}
+    \begin{cases}
+        \delta A_\mu^A = -\dfrac{1}{2}\b{\epsilon}\gamma_\mu\lambda^A \\[2ex] 
+        \delta\lambda^A = \bigg(\dfrac{1}{4}\gamma^{\mu\nu}F_{\mu\nu}^A + \dfrac{i}{2}\gamma_*D^A\bigg)\epsilon \\[2ex]
+        \delta D^A = \dfrac{i}{2}\b{\epsilon}\gamma_*\sl{D}\lambda^A
+    \end{cases}.
+\end{equation}
+Quindi, l'azione di prima diventa 
+\begin{equation}
+    S_{\rem{SYM}} = \int d^4x\,\bigg(-\frac{1}{4}F_{\mu\nu}^AF^{\mu\nu A} - \frac{1}{2}\b{\lambda}^A\gamma^\mu D_\mu \lambda^A + \frac{1}{2}D^AD^A\bigg).
+\end{equation}
+Questa è l'azione della SYM minimale, o pura, ossia con $\NSC = 1$, che esiste in $D = 3,4,6,10$, ma in particolare quella in $D = 4$ è rinormalizzabile e ``sopravvive'' a livello quantistico. Per $D = 10$ si possono ottenere per riduzione tutte le YM massimali.
+
+Si prova ora ad arrivare alla $\NSC = 4$ SYM partendo dala $\NSC = 1$ SYM. Se $\NSC > 1$, allora si aggiunge un indice etichetta $\lambda^\alpha$ con $\alpha = 1,\dots,\NSC$, dove $\NSC = 1,\dots,4 \equiv \NSC_{max}$, il cui massimo corrisponde a 32 componenti. Le $\NSC = 2$ sono molto studiate (Witten), le $\NSC = 3$ sono esotiche, mentre la $\NSC = 4$ è unica come per la SUGRA in $D = 11$ (o $D = 10$ ???). In $\NSC = 4$, si hanno $2 \times 4 = 8$ gradi di libertà, quindi $\lambda^1,\lambda^2,\lambda^3,\lambda^4$, ma allora si devono introdurre campi bosonici per colmare i $6_B$ nuovi. La R-simmetria è $\group{SU}{4}$. Si introducono 
+\begin{equation}
+    (\lambda^{\alpha A},A_\mu^A,X^{Ai}),\quad \alpha = \{1,\dots,4\},\,i = \{1,\dots,6\},
+\end{equation}
+tutti nella rappresentazione aggiunta di del gruppo di gauge $G$ per ora arbitrario. I campi $X^i$ si possono riorganizzare in tre $Z^i \in \bb{C}$, così da avere tre multipletti chirali $(Z^A,\lambda^A,F^A)$, dove $\lambda^{2,3,4} \equiv \chi^{2,3,4}$ sono i $\lambda$, mentre $\lambda^4$ è associato ad $A_\mu$. Quindi 
+\begin{equation}
+    S_m = S_{chiral\,mult}[\p_\mu \mapsto D_\mu] = \int d^4x\,(-D^\mu \b{Z}D_\mu Z - \b{\chi}\gamma^\mu P_LD_\mu\chi + F\b{F}).
+\end{equation}
+Se si considera $S_{\rem{SYM}} + S_m$ non funziona, per costruire un'azione supersimmetrica si deve aggiungere $S_{coupling}$ che accoppia multipletti chirali e campi di gauge,
+\begin{equation}
+    S_{coupling} = -\int d^4x\,\sqrt{2}(\b{\lambda}^A\b{Z}t_AP_L\chi - \b{\chi}P_Rt_AZ\lambda^A + iD^A\b{Z}t_AZ).
+\end{equation}
+Le variazioni sono 
+\begin{equation}
+    \begin{cases}
+        \delta Z = \dfrac{1}{\sqrt{2}}\b{\epsilon}P_L\chi \\[2ex]
+        \delta P_L\chi = \dfrac{1}{\sqrt{2}}P_L(\sl{D}Z + F)\epsilon \\[2ex]
+        \delta F = \dfrac{1}{\sqrt{2}}\b{\epsilon}P_R\sl{D}\sl{\chi} - \b{\epsilon}P_R\lambda^At_AZ
+    \end{cases}.
+\end{equation}
+Il campo $F$ può essere eliminato tramite le sue equazioni del moto, in questo caso 
+\begin{equation}
+    \frac{1}{g^2}D^A + i\b{Z}t_AZ = 0,
+\end{equation}
+per cui tutti i termini in $Z$ diventano quadratici in $D$ e 
+\begin{equation}
+    V_D = \frac{g^2}{2}(\b{Z}t_AZ)^2.
+\end{equation}
+Per cercare i vuoti della teoria si devono imporre 
+\begin{equation}
+    V_D = 0,\quad \bigg|\frac{\p\omega}{\p Z}\bigg| = V_F = 0,
+\end{equation}
+da cui si trovano la $D$-term equation e la $F$-term equation
+\begin{equation}
+    \b{Z}t_AZ = 0,\quad \frac{\p\omega}{\p Z} = 0.
+\end{equation}
+Queste equazioni definiscono una varietà complessa che è una varietà algebrica complessa di K\"ahler, che conferisce una rappresentazione geometrica delle teorie di YM.
+\begin{equation}
+    \rem{geo.\,diff.\,in,\,AdS} \leftrightarrow \rem{geo.\,alg.\,in\,CFTs}.
+\end{equation}
+Dunque, l'azione di una $\NSC = 4$ SYM è 
+\begin{equation}
+    \begin{split}
+        S_{\NSC= 4\,\rem{SYM}} &= \int d^4x\,\rem{tr}\bigg\{\frac{1}{2}F_{\mu\nu}F^{\mu\nu} + D_\mu X^iD^\mu X^i + 2\b{\lambda}^\alpha \gamma^\mu D_\mu P_L\lambda_\alpha \\
+        &+ g^2(C^\alpha_\beta)^i\b{\lambda}_\alpha P_L\comm{X^i}{\lambda^\beta} + h.c + \frac{1}{2}g^2\sum_{ij}\comm{X^i}{X^j}\comm{X^i}{X^j}\bigg\},
+    \end{split}
+\end{equation}
+where $(C^\alpha_\beta)^i$ sono tecnicamente coefficienti di Clebsch-Gordan, con indici $\alpha,\beta \in \group{SU}{4}$ e indice $i \in \group{SO}{6}$, che però sono legate alle matrici di Clifford in sei dimensioni $(\sigma_i)^\alpha_\beta$ dove 
+\begin{equation}
+    \gamma^i = 
+    \begin{pmatrix}
+        \sigma^i & 0 \\
+        0 & \b{\sigma}^i
+    \end{pmatrix},
+\end{equation}
+nella rappresentazione di Weyl. Dato che sono dell'algebra di clifford in sei dimensioni 
+\begin{equation}
+    \dim\gamma = 2^{[6/2]} = 2^3 = 8,
+\end{equation}
+mentre le $\sigma^i$ sono 4 per 4, infatti $\alpha,\beta = 1,\dots,4$.
+\begin{equation}
+    S_{\NSC= 4\,\rem{SYM}} \xleftrightarrow{AdS/CFT} AdS_5 \times S^5.
+\end{equation}
