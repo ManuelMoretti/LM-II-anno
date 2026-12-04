@@ -906,3 +906,89 @@ mentre le $\sigma^i$ sono 4 per 4, infatti $\alpha,\beta = 1,\dots,4$.
 \begin{equation}
     S_{\NSC= 4\,\rem{SYM}} \xleftrightarrow{AdS/CFT} AdS_5 \times S^5.
 \end{equation}
+
+\section{N = 4 SYM}
+I campi sono $(F_{\mu\nu},\lambda^\alpha,X^i)$ organizzati in una R-simmetria $\group{SU}{4} \simeq \group{SO}{6}$. La lagrangiana è SUSY. Il tensore energia-impulso è conservato, che implica $p_\mu$ conservato, i generatori di Lorentz sono conservati, che implica $J_{\mu\nu}$ conservato. Insieme implicano l'invarianza di Poincaré e 10 cariche conservate in totale, mentre dalla supersimmetria si hanno 16 supercariche $Q^\alpha$. Ce n'è sono altre di simmetrie però:
+\begin{enumerate}
+    \item simmetria di scala $x \mapsto \mu x$, tale che i campi scalano come 
+    \begin{equation}
+        \phi_\Delta(x) \mapsto \mu^{-\Delta}\phi_\Delta(\mu^{-1}x),    
+    \end{equation}
+    con $\phi$ un campo arbitrario. In questo caso, si hanno 
+    \begin{equation}
+        \begin{cases}
+            A_\mu \mapsto \mu^{-1}A_\mu \\
+            \lambda \mapsto \mu^{-3/2}\lambda
+        \end{cases}.
+    \end{equation}
+    La corrente conservata è $J_\mu^{(D)} = x^\nu F_{\mu\nu}$, che è necessariamente traceless.
+    \item La corrente conservata è $J^{(K)}_{\mu\\nu} = x_\rho x^\rho T_{\mu\nu} - 2x_\nu x^\sigma T_{\mu\sigma}$, che implica i generatori delle trasformazioni speciali conformi 
+    \begin{equation}
+        K_\nu = \int d^3x\,(x_\rho x^\rho T_{0\nu} - 2x_\nu T_{0\sigma}x^\sigma),
+    \end{equation}
+    i quali sono conservati ma non formano un'algebra dato che $\comm{K_\mu}{Q^\alpha} \neq 0$. Si introducono allora di tipo s, indicate con $S^\alpha$, che essendo 16, portano a 32 in numero di fermionici e generando una superalgebra $\alg{su}{2,2|4}$. Questa è la stessa simmetria di una soluzione di supergravità. Classicamente, l'invarianza per dilatazioni c'è, quantisticamente $\vmedio{T_\mu^\mu} \neq 0$, questo è dovuto alle $\beta$-functions. Nella teoria di SYM in $D = 4$, questa è anche invariante a livello quantistico, per cui è super-conforme. 
+\end{enumerate}
+Le teorie di SYM possono essere derivate dalle D-brane. Si hanno $N$ D$p$-brane sovrapposte che interagiscono con le stringhe chiuse, le quali nel limite di bassa energia si disaccoppiano in soluzioni di supergravità. Ci sono però anche le stringhe aperte, che si possono attaccare alla stessa o ad una diversa brana. Su questo spettro si trova SYM che vive sul WS e per cui ha dimensione $p + 1 = D$. Se le brane sono $\NSC$ allora il gruppo di gauge è $G = \group{U}{N}$. I campi sono $A_\mu$, $9 - p$ $X^i$ nella rappresentazione aggiunta di $\group{U}{N}$, e $9 - p$ gaugini $\lambda$ sempre nell'aggiunta. +DIAGRAMMA. 
+
+\section{Dirac-Born-Infield}
+Per $\NSC = 1$, il gruppo di gauge è $G = \group{U}{1}$. L'obiettivo è legare la costante di accoppiamento di SYM a quella di stringa. L'azione è 
+\begin{equation}
+    S_{\rem{DBI}} = -T_p\int d^{p + 1}\xi\,e^{-\phi}\sqrt{-\det{(G_{ab} + \fan{F}_{ab})}},
+\end{equation}
+dove $\fan{F}_{ab} := 2\pi\alpha'F_{ab} + B_{ab}$. Nel limite in cui $\alpha' \to 0$, si hanno $B_{ab} = 0$ e $G_{ab} = \eta_{ab}$, quindi 
+\begin{equation}
+    \begin{split}
+        \det{(G_{ab} + \fan{F}_{ab})} &= \det{(G_{ab})}\det{(\delta_{ab} + 2\pi\alpha'G^{(???)}F_{ab})} \\
+        &= \det{(G_{ab})}\bigg(1 - \frac{1}{2}(2\pi\alpha')^2F_{bc}F^{cb} + \cdots \bigg),    
+    \end{split}
+\end{equation}
+dove si è usato il fatto che 
+\begin{equation}
+    \begin{split}
+        \det{(\IM + M)} &= \exp{\tr{\log{(\IM + M)}}} \\
+        &= \IM + \tr{M} - \frac{1}{2}\tr{M^2} + \cdots \\ 
+        &\simeq \IM - \frac{1}{2}\tr{M^2},
+    \end{split}
+\end{equation}
+se $M$ è antisimmetrica. Sotto radice questo si può espandere 
+\begin{equation}
+    \sqrt{\det{(G_{ab} + \fan{F}_{ab})}} = 1 + \frac{1}{4}(2\pi\alpha')^2F^2 + \cdots,
+\end{equation}
+dove 
+\begin{equation}
+    T_p \equiv \frac{1}{4}(2\pi\alpha')^2F^2,
+\end{equation}
+per cui dato che la tensione è 
+\begin{equation}
+    T_p = \frac{1}{(2\pi)^p(\alpha')^{(p + 1)/2}g_s},
+\end{equation}
+si possono combinare i risultati ottenendo 
+\begin{equation}
+    -\frac{1}{(2\pi)^p(\alpha')^{(p + 1)/2}g_s}\int d^{p + 1}\xi\,F^2,
+\end{equation}
+la quale confrontata con YM ($1/4g_{\rem{YM}}^2$), si trova che 
+\begin{equation}
+    g_{\rem{YM}}^2 = (2\pi)^{p - 2}(\alpha')^{(p - 3)/2}g_s,
+\end{equation}
+che per $p = 3$ restituisce 
+\begin{equation}
+    g_{\rem{YM}}^2 = 2\pi g_s.
+\end{equation}
+
+\section{La congettura AdS/CFT (Maldacena, '97)}
+La congettura consiste nel fatto che esistono due teorie fisiche equivalenti:
+\begin{enumerate}
+    \item Type IIB string theory nel background di $AdS_5 \times S^5$ con $N$ unità di RR 5-forme e raggi $L^4 = 4\pi g_s(\alpha')^2N$; 
+    \item $\NSC = 4$ SYM theory in $D = 4$ con gruppo di gauge $G = \group{SU}{N}$ e $g_{\rem{YM}}^2 = 2\pi g_s$. 
+\end{enumerate}
+Questa è chiamata \emph{forma forte} della congettura in quanto è proposta valere per ogni valore dei parametri $\alpha'$, $N$ e $g_s$. Esiste perà una \emph{forma debole} che è proposta valere per $\alpha,g_s \to 0$ e $g_sN,N \to \infty$. 
+
+Quindi, in questo caso invece che la teoria delle stringhe di tipo IIB, si ha la supergravità di tipo IIB. In QFT c'è una natura espansione che consiste nell'accoppiamento di 't Hooft 
+\begin{equation}
+    \lambda = g_{\rem{YM}}^2N,
+\end{equation}
+nel \emph{limite di grande $N$}, cioè per $N \to \infty$, e $\lambda$ fissato. IN questo modo si può considerare $1/N$ come costante di accoppiamento. Tuttavia, qui si deve anche avere $g_SN \to \infty$, che implica l'accoppiamento di 't Hooft grande (???). Dato che per $\alpha' \to 0$, $\alpha'/L^2 \simeq \lambda^{-1/2}$, la lagrangiana 
+\begin{equation}
+    \Lag_{eff} = \frac{\alpha'}{L^2}\Lag_1 + \bigg(\frac{\alpha'}{L^2}\bigg)^2\Lag_2 + \cdots \simeq \lambda^{-1/2}\Lag_1 + \lambda^{-1}\Lag_2 + \cdots,
+\end{equation}
+quindi $\alpha' \to 0 \simeq \lambda^{-1} \to 0$, che è il limite di 't Hooft. Dunque, si ha un doppio limite $\lambda,N \to \infty$. La $\NSC = 4$ SYM in questo limite dovrebbe essere la duale ad $AdS_5 \times S^5$. +DIAGRAMMA. 
