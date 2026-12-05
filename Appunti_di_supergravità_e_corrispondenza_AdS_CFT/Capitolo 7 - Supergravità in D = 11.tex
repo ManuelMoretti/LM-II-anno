@@ -992,3 +992,99 @@ nel \emph{limite di grande $N$}, cioè per $N \to \infty$, e $\lambda$ fissato. 
     \Lag_{eff} = \frac{\alpha'}{L^2}\Lag_1 + \bigg(\frac{\alpha'}{L^2}\bigg)^2\Lag_2 + \cdots \simeq \lambda^{-1/2}\Lag_1 + \lambda^{-1}\Lag_2 + \cdots,
 \end{equation}
 quindi $\alpha' \to 0 \simeq \lambda^{-1} \to 0$, che è il limite di 't Hooft. Dunque, si ha un doppio limite $\lambda,N \to \infty$. La $\NSC = 4$ SYM in questo limite dovrebbe essere la duale ad $AdS_5 \times S^5$. +DIAGRAMMA. 
+
+\section{Lezione 30.11}
+Il supergruppo $\group{SO}{2,4} \times \group{SO}{6}$ si può vedere come due parti:
+\begin{enumerate}
+    \item $\group{SO}{2,4}$ è il gruppo conforme di $\NSC = 4$ SYM con $G = \group{SU}{N}$;
+    \item $\group{SO}{6}$ sono le isometrie di $AdS_5 \times S^5$.
+\end{enumerate}
+Descrive una teoria massimale, quindi con 32 supercariche, si costruisce la superalgebra $\alg{su}{2,2|4}$. Da una parte si hanno i campi $(A_\mu, X^i, \lambda^\alpha)$; dall'altra $(g_{\mu\nu},\phi,\dots)$; a cui si devono aggiungere le condizioni al bordo su $\p_{AdS}$, cioè per $r \to \infty$. I primi però nono sono gauge invarianti, allora si cambia set per mantenere la simmetria, ad esempio $\tr{F_{\mu\nu}F^{\mu\nu}}$, $\tr{X^iX^jX^k}$, $\tr{F_{\mu\nu}F^{\mu\nu}X^i}$, che sono anche invarianti di Lorentz. 
+
+Si prendono i modi di Kaluza-Klein e si cercano autovalori e si produce un numero infinito di campi in $AdS_5$, che possono essere matchati agli altri, in realtà ad un sottoinsieme particolare. Su chiamano $x$ le coordinate di $AdS_5$ e $y$ quelle di $S^5$. Si espande in serie di Fourier
+\begin{equation}
+    \phi(x,y) = \nsum_n c_n\phi_n(x)Y_n(y),
+\end{equation}
+dove $\phi(x,y) \in$ type II SUGRA fields e $Y_n(y)$ spherical harmonics on $S^5$. 
+\begin{enumerate}
+    \item si scrive $\phi = \dot{\phi} + \delta\phi$ dove $\dot{\phi}$ è il background in $AdS_5 \times S^5$ con $\delta\phi$ fluttuazioni;
+    \item si inseriscono nelle equazioni del moto considerando solo i termini lineari in $\dot{\phi}$;
+    \item si espande in serie rispetto a $\delta\phi$ in armoniche di Kaluza-Klein;
+    \item Si diagonalizzare la matrice, cioè il sistema lineare di equazioni;
+    \item Leggere gli autovalori organizzati in rappresentazioni irriducibili di $\group{SU}{2,2|4}$. 
+\end{enumerate}
+Si vorrebbero matchare gli infiniti RR-harmonics in $AdS_5$ agli infiniti operatori gauge-invarianti. Un'autovalore di questi ultimi è la scala di dimensione $D$: $\group{SO}{1,1} \times \group{SO}{1,3} \subset \group{SO}{2,4}$, dove il primo contiene le dilatazioni $D$ e il secondo Lorentz $g_{\mu\nu}$, con 
+\begin{equation}
+    D : x^\mu \mapsto wx^\mu,\quad D : \theta_\Delta(x) \mapsto w^\Delta\theta_\Delta(x^i).
+\end{equation}
+L'algebra dei generatori 
+\begin{equation}
+    \begin{cases}
+        \comm{D}{P_\mu} = -iP_\mu \\
+        \comm{D}{K_\mu} = iK_\mu
+    \end{cases}.
+\end{equation}
+Si supponga di avere $D\theta = -i\Delta\theta$, allora 
+\begin{equation}
+    D\comm{P_\mu}{\theta} = \comm{D}{P_\mu}\theta + P_\mu D\theta = -i(\Delta + 1)P_\mu\theta,
+\end{equation}
+l'autovalore è $\Delta + 1$. Per $K_\mu$ è $\Delta - 1$. Inoltre, esiste un $\theta_{lowest}$ tale che $K_\mu\theta_{lowest} = 0$. Questo tipo di operatori sono detti \emph{primari}. 
+\begin{equation}
+    \comm{D}{Q} = -\frac{i}{2}Q \quad \Rightarrow \quad \Delta(Q\theta_\Delta) = \Delta + \frac{1}{2}.
+\end{equation}
+In $\NSC = 4$ SYM 16 supercariche, quindi $2^16$ $Q^{16}\theta$ per ogni $\theta$. 
+
+$[combinations\,of\,Q_s]\theta = 0$ defines $\theta$ as chiral primary generators $\to$ short representations. $\Delta$ of chiral primary operators are fixed by R-symmetry fixed by $(q_1,q_2,q_3)$, per cui 
+\begin{equation}
+    \Delta = \Delta(q_1,q_2,q_3),\quad (q_1,q_2,q_3) \in \bb{Z}.
+\end{equation}
+\begin{ex}[Witten paper]
+    $\theta_n = \tr{X^{(i_1}\cdots X^{i_n)}}$. La dimensione conforme è $\Delta = n$. Questi sono operatori primari chirali. Un altro esempio è $\tr{F_{\mu\nu}F^{\mu\nu}X^{(i_1}\cdots X^{i_n)}}$, che hanno $\Delta = n + 4$. 
+\end{ex}
+Gli operatori chirali primari sono in corrispondenza 1 ad 1 con lo spettro di K-K. Si consideri in $AdS_5 \times S^5$ l'operatore 
+\begin{equation}
+    (\square_{AdS_5} - m^2)\phi = 0,
+\end{equation}
+da cui 
+\begin{equation}
+    \Delta = 2 + \sqrt{4 + m^2L^2_{AdS}},
+\end{equation}
+dove $m^2L^2 = k(k - 2)$ con $k \ge 2$, per cui 
+\begin{equation}
+    \Delta = 2 + |2 - k| = k = n.
+\end{equation}
+Per arrivare alla formula $\Delta = 2 + \sqrt{4 + m^2L^2_{AdS}}$ serve parlare di dinamica. 
+
+Una funzione di correlazione è $\vmedio{\theta_1\cdots\theta_n}$, che si può calcolare tramite il path integral. Si ricordi che 
+\begin{equation}
+    \frac{\delta}{\delta J(x)}J(y) = \delta^4(x - y),
+\end{equation}
+da cui 
+\begin{equation}
+    \frac{\delta}{\delta J(x)}\int d^4y\,J(y)\phi(y) = \phi(x);
+\end{equation}
+che vale Leibniz 
+\begin{equation}
+    \frac{\delta}{\delta J(x)}e^{i\int d^4y\,J(y)\phi(y)} = i\phi(x)e^{i\int d^4y\,J(y)\phi(y)};
+\end{equation}
+che 
+\begin{equation}
+    \frac{\delta}{\delta J(x)\int d^4y\,\p_\mu J(y)V^\mu(y)} = -\p_\mu V^\mu(x).
+\end{equation}
+Quindi, il path integral si può scrivere come il generating functional
+\begin{equation}
+    \fan{Z}[J] = \int \fan{D}\phi\,\exp{\bigg(i\int d^4x\,(\Lag(\phi,\p\phi) + J(x)\phi(x))\bigg)}.
+\end{equation}
+Si supponga di avere $\Lag(\phi_i) = -(1/2)\sum_{i=1}^N \phi_i A_{ij}\phi_j$, con cui 
+\begin{equation}
+    \fan{Z}[y_i] = (2\pi)^N(\det{A})^{-1/2}\exp{\bigg(\frac{1}{2}\sum_{i=1}^N y_i A^{-1}_{ij}y_j\bigg)},\quad J \mapsto y_i.
+\end{equation}
+Quindi la 2-point function (propagatore) è
+\begin{equation}
+    \vmedio{\phi_i\phi_j} \simeq \frac{\p}{\p y_i}\frac{\p}{\p y_j}\fan{Z} = (2\pi)^N(\det{A})^{-1/2}A_{ij}^{-1}.
+\end{equation}
+Tipicamente, normalizziamo con 
+\begin{equation}
+    \vmedio{\phi_i\phi_j} = \frac{1}{\fan{Z}[0]}\frac{\p}{\p y_i}\frac{\p}{\p y_j}\fan{Z[y_i]}\bigg|_{y_i = 0},
+\end{equation}
+dove $\fan{Z}[0]$ è la funzione di partizione. In SUSY questa non è sempre una funzione banale, ma in QFT la possiamo usare per la normalizzazione.
