@@ -898,7 +898,7 @@ where $(C^\alpha_\beta)^i$ sono tecnicamente coefficienti di Clebsch-Gordan, con
         0 & \b{\sigma}^i
     \end{pmatrix},
 \end{equation}
-nella rappresentazione di Weyl. Dato che sono dell'algebra di clifford in sei dimensioni 
+nella rappresentazione di Weyl. Dato che sono dell'algebra di Clifford in sei dimensioni 
 \begin{equation}
     \dim\gamma = 2^{[6/2]} = 2^3 = 8,
 \end{equation}
@@ -928,7 +928,7 @@ I campi sono $(F_{\mu\nu},\lambda^\alpha,X^i)$ organizzati in una R-simmetria $\
     \end{equation}
     i quali sono conservati ma non formano un'algebra dato che $\comm{K_\mu}{Q^\alpha} \neq 0$. Si introducono allora di tipo s, indicate con $S^\alpha$, che essendo 16, portano a 32 in numero di fermionici e generando una superalgebra $\alg{su}{2,2|4}$. Questa è la stessa simmetria di una soluzione di supergravità. Classicamente, l'invarianza per dilatazioni c'è, quantisticamente $\vmedio{T_\mu^\mu} \neq 0$, questo è dovuto alle $\beta$-functions. Nella teoria di SYM in $D = 4$, questa è anche invariante a livello quantistico, per cui è super-conforme. 
 \end{enumerate}
-Le teorie di SYM possono essere derivate dalle D-brane. Si hanno $N$ D$p$-brane sovrapposte che interagiscono con le stringhe chiuse, le quali nel limite di bassa energia si disaccoppiano in soluzioni di supergravità. Ci sono però anche le stringhe aperte, che si possono attaccare alla stessa o ad una diversa brana. Su questo spettro si trova SYM che vive sul WS e per cui ha dimensione $p + 1 = D$. Se le brane sono $\NSC$ allora il gruppo di gauge è $G = \group{U}{N}$. I campi sono $A_\mu$, $9 - p$ $X^i$ nella rappresentazione aggiunta di $\group{U}{N}$, e $9 - p$ gaugini $\lambda$ sempre nell'aggiunta. +DIAGRAMMA. 
+Le teorie di SYM possono essere derivate dalle D-brane. Si hanno $N$ D$p$-brane sovrapposte che interagiscono con le stringhe chiuse, le quali nel limite di bassa energia si disaccoppiano in soluzioni di supergravità. Ci sono però anche le stringhe aperte, che si possono attaccare alla stessa o ad una diversa D-brana. Su questo spettro si trova SYM che vive sul WS e per cui ha dimensione $p + 1 = D$. Se le D-brane sono $\NSC$ allora il gruppo di gauge è $G = \group{U}{N}$. I campi sono $A_\mu$, $9 - p$ $X^i$ nella rappresentazione aggiunta di $\group{U}{N}$, e $9 - p$ gaugini $\lambda$ sempre nell'aggiunta. +DIAGRAMMA. 
 
 \section{Dirac-Born-Infield}
 Per $\NSC = 1$, il gruppo di gauge è $G = \group{U}{1}$. L'obiettivo è legare la costante di accoppiamento di SYM a quella di stringa. L'azione è 
@@ -1088,3 +1088,162 @@ Tipicamente, normalizziamo con
     \vmedio{\phi_i\phi_j} = \frac{1}{\fan{Z}[0]}\frac{\p}{\p y_i}\frac{\p}{\p y_j}\fan{Z[y_i]}\bigg|_{y_i = 0},
 \end{equation}
 dove $\fan{Z}[0]$ è la funzione di partizione. In SUSY questa non è sempre una funzione banale, ma in QFT la possiamo usare per la normalizzazione.
+
+\section{Lezione 3.12}
+Guardando ancora alla QFT, il generatore funzionale è 
+\begin{equation}
+    \fan{Z}[J] = \int \fan{D}\phi\,\exp{\bigg(i\int d^4x\,(\Lag(\phi,\p\phi) + J(x)\phi(x))\bigg)}.
+\end{equation}
+che si può usare per calcolare le funzioni di correlazioni tramite derivate del generatore funzionale. La formula è 
+\begin{equation}
+    \vmedio{\phi_1\cdots\phi_n} = -\frac{i}{\fan{Z}}\bigg(-i\frac{\delta}{\delta J_{x_1}}\bigg)\cdots\bigg(-i\frac{\delta}{\delta J_{x_n}}\bigg)\fan{Z}[J]\bigg|_{J = 0}.
+\end{equation}
+Si può anche definire il generatore funzionale connesso $\fan{W}[J]$ come 
+\begin{equation}
+    \fan{Z}[J] = e^{-i\fan{W}[J]},
+\end{equation}
+che restituisce solo le funzioni di correlazione connesse, le quali corrispondono a diagrammi di Feynman connessi. Pertanto, ci si concentra sulla funzione a 2-punti, si ha
+\begin{equation}
+    \begin{split}
+        \bigg(-i\frac{\delta}{\delta J_{x_1}}\bigg)\bigg(-i\frac{\delta}{\delta J_{x_2}}\bigg)\fan{W}[J] &= -\frac{\delta}{\delta J_{x_1}}\bigg(\frac{i}{\fan{Z}[J]}\frac{\delta}{\delta J_{x_2}}\bigg)\fan{Z}[J] \\
+        &= i\vmedio{\phi(x_1)}_J\vmedio{\phi(x_2)}_J - i\vmedio{\phi(x_1)\phi(x_2)}_J \\
+        &= -i\vmedio{\phi(x_1)\phi(x_2)}_{connected}.
+    \end{split}
+\end{equation}
+Si è visto che lo spettro di K-K può essere collegato ad un sottoinsieme di operatori chiamati operatori primari chirali $\theta_\Delta$. La relazione tra la dimensione degli operatori e le masse dello spettro è 
+\begin{equation}
+    \Delta = 2 + \sqrt{4 + m^2L^2}.
+\end{equation}
+Si è richiamato questo per enunciare la master formula della corrispondenza AdS/CFT. La funzione di partizione della stringa è
+\begin{eqnarray}
+    \fan{Z}_{string} = \int\fan{D}[dynamical\,string\,fields]e^{-S_{string}}.
+\end{eqnarray}
+Nell'insieme di campi dinamici compare ad esempio $g_{\mu\nu}$, $\phi$ e $B_{\mu\nu}$. Dato che il background della funzione di partizione della stringa è $AdS_5\times S^5$, che non è compatto, serve definire la condizione al bordo 
+\begin{equation}
+    \phi_{\p_{AdS_5}} = \phi_0,
+\end{equation}
+di conseguenza, si ha che $\fan{Z}_{string} \mapsto \fan{Z}_{string}[\phi_0]$. Dall'altra parte, si ha $\fan{Z}_{CFT}[J]$. La congettura naturale consiste in 
+\begin{equation}
+    \fan{Z}_{CFT}[J] = \fan{Z}_{string}[\phi_0],
+\end{equation}
+che per essere vera deve valere che $J = \phi_0$. Per rendere questa congettura più concreta, possiamo considerare il limite semi-classico dove $N \to \infty$ ($\alpha' \to 0$) e $\lambda \to \infty$, che porta a 
+\begin{equation}
+    \fan{Z}_{string}[\phi_0] \simeq \exp{\bigg(-N^2S_{SUGRA}[\phi_0] + \cdots\bigg)},
+\end{equation}
+dove $S_{SUGRA}$ è l'azione on-shell. Tipicamente, l'azione on-shell è divergente e serve introdurre il processo di rinormalizzazione olografica. Si può scrivere la metrica come 
+\begin{equation}
+    g_{\mu\nu} = g_{\mu\nu}^0(AdS) + \delta g_{\mu\nu},
+\end{equation}
+dove $\delta g_{\mu\nu}$ è la fluttuazione che deve soddisfare una condizione al bordo $\delta g_{ij}$ pertanto si ha $\fan{Z}[\delta g_{ij}]$ e 
+\begin{equation}
+    \exp{\bigg(-N^2S_{SUGRA}[\delta g_{ij}] + \cdots\bigg)} = \vmedio{\exp{\bigg(\int d^4x,\sqrt{g}\delta g_{ij}T^{ij}\bigg)}},
+\end{equation}
+dove il tensore di energia-impulso è $T_{ij} = \delta S/\delta g_{ij}$. Il membro di destra è un generatore funzionale della QFT, questo è $\fan{Z}[\delta g_{ij}]$. 
+\begin{ex}
+    Si consideri un campo scalare $\phi$. Si sa che deve esistere un operatore $\theta_1$. Le equazioni del moto sono 
+    \begin{equation}
+        (\square_{AdS_5} - m^2)\phi = 0.
+    \end{equation}
+    Si deve cambiare coordinate in quelle di Poincaré. La metrica è 
+    \begin{equation}
+        ds^2(AdS_5) = L^2\bigg(\frac{dz^2 + dx^jdx_j}{z^2}\bigg),
+    \end{equation}
+    dove il bordo è per $z \to 0$. Per calcolare $\square_{AdS_5}$, serve il determinante $\sqrt{g} = z^{-5}L^5$, che risulta in 
+    \begin{equation}
+        \square_{AdS_5} = \frac{1}{\sqrt{g}}\p_\mu(\sqrt{g}g^{\mu\nu}\p_\nu) = \frac{z^5}{L^5}\p_z(z^{-3}\p_z) + \frac{z^2}{L^2}\square_{\bb{M}^4},
+    \end{equation}
+    che deve agire su $\phi(z,x^\mu)$, si può usare l'ansatz
+    \begin{equation}
+        \phi(z,x^\mu) = \phi_p(z)e^{ipx}.
+    \end{equation}
+    Pertanto, si ha 
+    \begin{equation}
+        z^5\p_z(z^{_3}\p_z)\phi_p(z) - p^2z^2\phi_p(z) - m^2L^2\phi_p(z) = 0.
+    \end{equation}
+    Si potrebbe risolvere l'equazione, ma per trovare la relazione tra $\Delta$ ed $m$ non è necessario. Invece, si può espandere perturbativamente in $z = 0$, che è il bordo, con l'ansatz
+    \begin{equation}
+        \phi = \phi_0(x)z^{\alpha} + \cdots,
+    \end{equation}
+    che porta a 
+    \begin{equation}
+        z^5\p_z(z^{_3}\p_z)\phi_p(z) - p^2z^2\phi_p(z) - m^2L^2\phi_p(z) \propto z^\alpha + z^{\alpha + 2} + z^\alpha,
+    \end{equation}
+    pertanto al leading order si ha 
+    \begin{equation}
+        z^\alpha(\alpha(\alpha - 4) - m^2L^2) = 0,
+    \end{equation}
+    da cui
+    \begin{equation}
+        \alpha_\pm = 2 \pm \sqrt{4 + m^2L^2}.
+    \end{equation}
+    Chiaramente, questa non è una vera espansione di Taylor dato che le potenze possono essere numeri reali. Quindi il campo scalare per $z \to 0$ è 
+    \begin{equation}
+        \phi \simeq \phi_0z^{-1} + \phi_1z^{alpha} + \cdots,
+    \end{equation}
+    dove $\phi_0z^{\alpha}$ deve essere interpretata come una condizione al bordo. Adesso, se si considera una trasformazione di coordinate $x^\mu \to wx^\mu$ e $z \to wz$ in $AdS_5$, l'integrale $\int d^4x\,\phi_0\theta_\Delta$ trasforma come 
+    \begin{equation}
+        w^{4 - \alpha_-}\int d^4x\,\phi_0\theta_\Delta,
+    \end{equation}
+    dove $\phi_0 \to \phi_0w^{-\alpha_-}$ e $\theta_\Delta \to \theta_\Delta w^{4 - \alpha_-} = \theta_\Delta w^{\alpha_+}$. Pertanto, $\Delta = \alpha_+$ e quindi
+    \begin{equation}
+        \Delta = 2 + \sqrt{4 + m^2L^2}.
+    \end{equation}
+\end{ex}
+Più in generale in $AdS_d$, si ha 
+\begin{equation}
+    \Delta = \frac{d}{2} + \sqrt{d^2 + m^2L^2}.
+\end{equation}
+Questo vale per un campo scalare, non necessariamente per campi di natura diversa. 
+
+Adesso si vuole calcolare $\vmedio{\theta_\Delta(x)\theta_\Delta(y)}$ rendendo la prescrizione iniziale più concreta. Questo non è veramente predittivo, dato che le CFT definiscono questo tipo di oggetti univocamente. Ad ogni modo, i passi sono: risolvere l'equazione, trovare le condizioni al bordo, sostituirla nell'azione. Risulta conveniente cambiare variabili con $u = pz$ e definire $f(u) := u^2F(u)$ che è proporzionale a $\phi$, in questo modo si ha 
+\begin{equation}
+    u^5\frac{d}{du}(u^{-3}(2uF + uF')) - u^4F - m^2L^2u^2F = 0,
+\end{equation}
+che è un'equazione avente come soluzione le funzioni di Bessel. Quindi 
+\begin{equation}
+    F(u) = AI_{\Delta - 2}(u) + BK_{\Delta - 2}(u),
+\end{equation}
+dove $u \to \infty$ implica $I_n(u) \simeq (1/\sqrt{2\pi})e^{u}$ e $K_n(u) \simeq (\sqrt{\pi/2u})e^{-u}$. Dati che non si vuole una soluzione divergente, si pone $A = 0$, rimanendo con $F(u) = 3K_{\Delta - 2}(u)$. Invece, per $u \to 0$ si ha 
+\begin{equation}
+    K_{\Delta - 2}(u) \simeq \frac{\Gamma(\Delta - 2)}{2}\bigg(\frac{2}{u}\bigg)^{\Delta - 2}
+\end{equation}
+e $\phi \simeq u^{2 + 2 + \Delta}$. Si può definire un'altra condizione al bordo: introducendo $z = \epsilon$ con $\epsilon \to 0$, si ha $\phi(x_\mu, z = \epsilon) = e^{ipx}\epsilon^{4 - \Delta}$, che risulta in 
+\begin{equation}
+    \phi(x,z) = \epsilon^{4 - \Delta}\frac{(pz)^2}{(p\epsilon)^2}\frac{K_{\Delta - 2}(pz)}{K_{\Delta - 2}(p\epsilon)}e^{ipx},
+\end{equation}
+che è una soluzione esatta, cosa che tipicamente non si ha. Sostituendola nell'azione si ottiene 
+\begin{equation}
+    S \propto \int d^5x\,\sqrt{g}[(\p\phi)^2 + m^2\phi^2],
+\end{equation}
+che se integrata per parti considerando il termine di bordo si ha 
+\begin{equation}
+    S = C\int d^5x\,\sqrt{g}[-\phi\square\phi + m^2\phi^2] + C\int_{\p}d^4x\,\sqrt{\gamma}\phi n^\mu\nabla_\mu\phi,
+\end{equation}
+dove $\gamma$ è il determinante della metrica del bordo e si è usato il teorema di Stokes. Si rimane con il termine di bordo dato che il primo termine si annulla dato che questa è l'azione on-shell e vale l'equazione di K-G. Il vettore normale è 
+\begin{equation}
+    n^\mu = \frac{z}{K}\frac{\p}{\p z} : n^2 = 1\,e\,\perp\,a\,z = costante.
+\end{equation}
+Pertanto,
+\begin{equation}
+    \begin{split}
+        S = C\int_{z = \epsilon} d^4x\,\frac{L^4}{z^4}\phi\frac{z}{L}\p_z\phi &= CL^3\int_{z = \epsilon} d^4x\,\frac{1}{z^3}\phi\p_z\phi \\
+        &= CL^3\int_{z = \epsilon}d^4x\,e^{i(p + q)x}\frac{1}{z^3}\phi(z)\p_z\phi(z),
+    \end{split}
+\end{equation}
+dove l'integrale da la delta $(2\pi)^4\delta(p + q)$ mentre la derivata è 
+\begin{equation}
+    \frac{1}{z^3}\phi(z)\p_z\phi(z) = 4 - \Delta - \frac{p\epsilon K_{\Delta - 3}(pz)}{K_{\Delta - 2}(pz)}\epsilon^{4 - 2\Delta},
+\end{equation}
+che per $\epsilon \to 0$ diventa 
+\begin{equation}
+    p^{2\Delta - 4}[\log{p}] + \cdots,
+\end{equation}
+dove il termine logaritmico appare solo se $n \in \bb{N}$, mentre i termini aggiuntivi non si possono trascurare così facilmente dato che tendono a zero per $\epsilon \to 0$ ma tendono allo stesso tempo anche ad infinito dato che sono tipo $1/\epsilon^n$.  Quindi, alla fine, la funzione di correlazione a 2-punti è 
+\begin{equation}
+    \begin{split}
+        \vmedio{\theta_\Delta(x)\theta_\Delta(y)} &\propto \int d^4p\,e^{-ipx}\int d^4q\,e^{-iqy} \delta^4(p + q)p^{2\Delta - 4}[\log{p}] \\
+        & \propto \int d^4p\,e^{-ip(x - y)}p^{2\Delta - 4}[\log{p}] \\
+        &\propto \frac{1}{|x - y|^{2\Delta}}.
+    \end{split}
+\end{equation}
+Questo è esattamente cosa si può ottenere dalle simmetrie conformi. 
